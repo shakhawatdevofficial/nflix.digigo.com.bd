@@ -7,5 +7,6 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
+Schedule::command('accounts:expire')->everyMinute();
 Schedule::command('coupons:expire')->daily();
 Schedule::command('invoices:check-overdue')->daily();

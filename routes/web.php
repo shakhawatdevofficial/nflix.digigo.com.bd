@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AccountController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CouponController;
@@ -60,6 +61,13 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::delete('/coupons/bulk-delete', [CouponController::class, 'bulkDestroy'])->name('coupons.bulk-destroy');
     Route::put('/coupons/{coupon}', [CouponController::class, 'update'])->name('coupons.update');
     Route::delete('/coupons/{coupon}', [CouponController::class, 'destroy'])->name('coupons.destroy');
+
+    Route::get('/accounts', [AccountController::class, 'index'])->name('accounts.index');
+    Route::post('/accounts', [AccountController::class, 'store'])->name('accounts.store');
+    Route::post('/accounts/import', [AccountController::class, 'import'])->name('accounts.import');
+    Route::delete('/accounts/bulk-delete', [AccountController::class, 'bulkDestroy'])->name('accounts.bulk-destroy');
+    Route::put('/accounts/{account}', [AccountController::class, 'update'])->name('accounts.update');
+    Route::delete('/accounts/{account}', [AccountController::class, 'destroy'])->name('accounts.destroy');
 
     Route::get('/statistics', [AdminController::class, 'statistics'])->name('statistics');
     Route::get('/docs', [AdminController::class, 'docs'])->name('docs');
