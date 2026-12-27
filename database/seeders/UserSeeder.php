@@ -16,21 +16,21 @@ class UserSeeder extends Seeder
         $users = [
             [
                 'name' => 'Admin User',
-                'email' => 'admin@primevideo.cards',
+                'email' => 'admin@gmail.com',
                 'role' => 'admin',
                 'is_active' => true,
                 'password' => Hash::make('password'),
             ],
             [
                 'name' => 'Reseller User',
-                'email' => 'reseller@primevideo.cards',
+                'email' => 'reseller@gmail.com',
                 'role' => 'reseller',
                 'is_active' => true,
                 'password' => Hash::make('password'),
             ],
             [
                 'name' => 'Dummy User',
-                'email' => 'user@primevideo.cards',
+                'email' => 'user@gmail.com',
                 'role' => 'reseller',
                 'is_active' => true,
                 'password' => Hash::make('password'),
@@ -49,9 +49,9 @@ class UserSeeder extends Seeder
             $this->command->table(
                 ['Role', 'Name', 'Email', 'Password'],
                 [
-                    ['Admin', 'Admin User', 'admin@primevideo.cards', 'password'],
-                    ['Reseller', 'Reseller User', 'reseller@primevideo.cards', 'password'],
-                    ['Reseller (Dummy)', 'Dummy User', 'user@primevideo.cards', 'password'],
+                    ['Admin', 'Admin User', 'admin@gmail.com', 'password'],
+                    ['Reseller', 'Reseller User', 'reseller@gmail.com', 'password'],
+                    ['Reseller (Dummy)', 'Dummy User', 'user@gmail.com', 'password'],
                 ]
             );
         }
