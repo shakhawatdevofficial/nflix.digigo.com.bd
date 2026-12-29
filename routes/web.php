@@ -79,6 +79,8 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
     Route::get('/orders/export', [OrderController::class, 'exportCsv'])->name('orders.export');
     Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
+    Route::get('/orders/not-delivered', [OrderController::class, 'notDelivered'])->name('orders.not-delivered');
+    Route::post('/orders/{order}/deliver', [OrderController::class, 'deliver'])->name('orders.deliver');
     Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
     Route::patch('/orders/{order}/status', [OrderController::class, 'updateStatus'])->name('orders.status');
     Route::put('/orders/{order}', [OrderController::class, 'update'])->name('orders.update');

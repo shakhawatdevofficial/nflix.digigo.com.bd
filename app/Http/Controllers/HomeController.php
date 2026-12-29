@@ -8,6 +8,7 @@ use App\Models\Order;
 use App\Models\Setting;
 use App\Models\User;
 use App\Notifications\NewOrderNotification;
+use App\Services\AccountDeliveryService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -72,7 +73,7 @@ class HomeController extends Controller
     /**
      * Claim a verified coupon and create an order via AJAX.
      */
-    public function claimOrder(Request $request): JsonResponse
+    public function claimOrder(Request $request, AccountDeliveryService $accountDelivery): JsonResponse
     {
         $validated = $request->validate([
             'code' => ['required', 'digits_between:8,12'],
@@ -112,8 +113,11 @@ class HomeController extends Controller
             ], 422);
         }
 
+        // The coupon is already used here, so a delivery error must leave the order pending instead of failing the claim
+        $accountAssigned = rescue(fn () => $accountDelivery->deliver($order), false);
+
         // Queue customer Email / SMS confirmation based on General Settings
-        $sendEmail = (bool) Setting::getValue('notify_order_created_email', true);
+        $sendEmail = ! $accountAssigned && (bool) Setting::getValue('notify_order_created_email', true);
         $sendSms = (bool) Setting::getValue('notify_order_created_sms', true);
 
         if ($sendEmail || $sendSms) {
@@ -133,12 +137,12 @@ class HomeController extends Controller
             Notification::send($recipients, new NewOrderNotification($order));
         }
 
-        $orderCode = 'ORD-' . str_pad($order->id, 4, '0', STR_PAD_LEFT);
+        $orderCode = 'ORD-'.str_pad($order->id, 4, '0', STR_PAD_LEFT);
 
         return response()->json([
             'success' => true,
             'order_code' => $orderCode,
-            'message' => "Order {$orderCode} confirmed successfully!",
+            'message' => "Order {$orderCode} confirmed successfully! Your account details will be sent to {$order->email}.",
         ]);
     }
 }

@@ -69,7 +69,7 @@ php artisan optimize</div>
             <p class="doc-text" style="margin-top: 10px;"><strong>A. Laravel Scheduler</strong> (Runs <code>accounts:expire</code> every minute, and daily <code>coupons:expire</code> &amp; <code>invoices:check-overdue</code>):</p>
             <div class="code-box">* * * * * /usr/local/bin/php /home/USER/public_html/artisan schedule:run >> /dev/null 2>&1</div>
 
-            <p class="doc-text" style="margin-top: 14px;"><strong>B. Queue Worker</strong> (Processes background Email &amp; SMS jobs — Order Confirmation, Status Updates, Reseller Credentials, Password Reset):</p>
+            <p class="doc-text" style="margin-top: 14px;"><strong>B. Queue Worker</strong> (Processes background Email &amp; SMS jobs — Account Delivery, Order Confirmation, Status Updates, Reseller Credentials, Password Reset):</p>
             <div class="code-box">* * * * * /usr/local/bin/php /home/USER/public_html/artisan queue:work --stop-when-empty >> /dev/null 2>&1</div>
         </div>
     </div>

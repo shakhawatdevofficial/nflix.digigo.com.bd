@@ -316,6 +316,28 @@
                 </div>
             </div>
         </div>
+
+        <div class="panel-card">
+            <h3 style="font-size: 15px; font-weight: 800;">Account Delivery</h3>
+            <div class="info-list">
+                <div class="info-row">
+                    <span class="info-label">User ID</span>
+                    <span class="info-value">{{ $order->account?->userid ?? '—' }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Lot</span>
+                    <span class="info-value">{{ $order->account ? '#' . $order->account->lot_number : '—' }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Expired At</span>
+                    <span class="info-value">{{ $order->account?->formattedExpiry('Y-m-d h:i A') ?? '—' }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Email Sent At</span>
+                    <span class="info-value">{{ $order->delivered_at?->timezone(\App\Models\Account::DISPLAY_TIMEZONE)->format('Y-m-d h:i A') ?? '—' }}</span>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- Status Confirmation Modal (Delivered / Cancelled) -->

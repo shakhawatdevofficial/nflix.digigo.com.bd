@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Account;
+use App\Services\AccountDeliveryService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -14,6 +15,8 @@ use Illuminate\View\View;
 
 class AccountController extends Controller
 {
+    public function __construct(private AccountDeliveryService $accountDelivery) {}
+
     /**
      * Display a paginated, searchable list of accounts.
      */
@@ -49,7 +52,7 @@ class AccountController extends Controller
         ]);
 
         return redirect()->route('admin.accounts.index')
-            ->with('status', "Account created successfully (Lot #{$account->lot_number}).");
+            ->with('status', "Account created successfully (Lot #{$account->lot_number}).".$this->deliverPendingOrders());
     }
 
     /**
@@ -59,7 +62,7 @@ class AccountController extends Controller
     {
         $account->update($this->validateAccount($request, $account));
 
-        return redirect()->route('admin.accounts.index')->with('status', 'Account updated successfully.');
+        return redirect()->route('admin.accounts.index')->with('status', 'Account updated successfully.'.$this->deliverPendingOrders());
     }
 
     /**
@@ -109,7 +112,7 @@ class AccountController extends Controller
         $lotLabel = $added > 0 ? " (Lot #{$lotNumber})" : '';
 
         return redirect()->route('admin.accounts.index')
-            ->with('status', "CSV imported: {$added} added{$lotLabel}, {$updated} updated, {$skipped} skipped.");
+            ->with('status', "CSV imported: {$added} added{$lotLabel}, {$updated} updated, {$skipped} skipped.".$this->deliverPendingOrders());
     }
 
     /**
@@ -135,6 +138,16 @@ class AccountController extends Controller
         $count = Account::whereIn('id', $validated['ids'])->delete();
 
         return redirect()->route('admin.accounts.index')->with('status', "{$count} accounts deleted successfully.");
+    }
+
+    /**
+     * Deliver the available accounts to waiting orders and describe the result.
+     */
+    private function deliverPendingOrders(): string
+    {
+        $delivered = $this->accountDelivery->deliverPending();
+
+        return $delivered > 0 ? " {$delivered} pending order(s) are being delivered." : '';
     }
 
     /**

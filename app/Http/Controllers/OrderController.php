@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Jobs\SendOrderConfirmationJob;
 use App\Jobs\SendOrderStatusNotificationJob;
+use App\Models\Account;
 use App\Models\Coupon;
 use App\Models\Order;
 use App\Models\Setting;
+use App\Services\AccountDeliveryService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -57,7 +59,7 @@ class OrderController extends Controller
     /**
      * Store a newly created custom order.
      */
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request, AccountDeliveryService $accountDelivery): RedirectResponse
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -96,7 +98,9 @@ class OrderController extends Controller
 
         $coupon->update(['status' => 'used']);
 
-        $sendEmail = (bool) Setting::getValue('notify_order_created_email', true);
+        $accountAssigned = $accountDelivery->deliver($order);
+
+        $sendEmail = ! $accountAssigned && (bool) Setting::getValue('notify_order_created_email', true);
         $sendSms = (bool) Setting::getValue('notify_order_created_sms', true);
 
         if ($sendEmail || $sendSms) {
@@ -107,11 +111,52 @@ class OrderController extends Controller
     }
 
     /**
+     * Display orders whose account has not reached the customer yet, oldest first.
+     */
+    public function notDelivered(Request $request): View
+    {
+        $search = trim((string) $request->query('search', ''));
+
+        $orders = Order::notDelivered()
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                        ->orWhere('email', 'like', "%{$search}%")
+                        ->orWhere('phone', 'like', "%{$search}%")
+                        ->orWhere('coupon_code', 'like', "%{$search}%");
+                });
+            })
+            ->oldest('id')
+            ->paginate(50)
+            ->withQueryString();
+
+        return view('admin.orders.not-delivered', compact('orders', 'search'));
+    }
+
+    /**
+     * Deliver an account to a waiting order, or resend a failed delivery email.
+     */
+    public function deliver(Order $order, AccountDeliveryService $accountDelivery): RedirectResponse
+    {
+        if ($order->status !== 'processing') {
+            return back()->withErrors(['order' => 'Only processing orders can be delivered.']);
+        }
+
+        if (! $accountDelivery->deliver($order)) {
+            return back()->withErrors([
+                'order' => 'No unused account with at least '.Account::MIN_DELIVERY_HOURS.' hours of validity is available.',
+            ]);
+        }
+
+        return back()->with('status', "The account email to {$order->email} has been queued.");
+    }
+
+    /**
      * Display the specified order details.
      */
     public function show(Order $order): View
     {
-        $order->load('coupon.user:id,name,email,phone,role');
+        $order->load(['coupon.user:id,name,email,phone,role', 'account']);
 
         return view('admin.orders.show', compact('order'));
     }
@@ -209,7 +254,7 @@ class OrderController extends Controller
             ->latest('id')
             ->get();
 
-        $filename = 'orders-' . now()->format('Y-m-d-His') . '.csv';
+        $filename = 'orders-'.now()->format('Y-m-d-His').'.csv';
 
         return response()->streamDownload(function () use ($orders) {
             $handle = fopen('php://output', 'w');
@@ -227,10 +272,10 @@ class OrderController extends Controller
 
             foreach ($orders as $order) {
                 $reseller = $order->coupon?->user;
-                $sanitize = static fn (?string $val): string => ($val !== null && preg_match('/^[=+\-@\t\r]/', $val)) ? "'" . $val : (string) $val;
+                $sanitize = static fn (?string $val): string => ($val !== null && preg_match('/^[=+\-@\t\r]/', $val)) ? "'".$val : (string) $val;
 
                 fputcsv($handle, [
-                    'ORD-' . str_pad($order->id, 4, '0', STR_PAD_LEFT),
+                    'ORD-'.str_pad($order->id, 4, '0', STR_PAD_LEFT),
                     $sanitize($order->name),
                     $sanitize($order->email),
                     $sanitize($order->phone),

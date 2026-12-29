@@ -2,13 +2,18 @@
 
 namespace App\Models;
 
+use Database\Factories\CouponFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable(['code', 'expires_at', 'status', 'user_id', 'invoice_id'])]
 class Coupon extends Model
 {
+    /** @use HasFactory<CouponFactory> */
+    use HasFactory;
+
     /**
      * Get the attributes that should be cast.
      *
