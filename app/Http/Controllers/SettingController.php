@@ -21,10 +21,10 @@ class SettingController extends Controller
             'notify_order_created_sms' => (bool) Setting::getValue('notify_order_created_sms', true),
             'notify_reseller_created_email' => (bool) Setting::getValue('notify_reseller_created_email', true),
             'notify_reseller_created_sms' => (bool) Setting::getValue('notify_reseller_created_sms', true),
-            'site_email' => Setting::getValue('site_email', 'bd@primevideo.cards'),
+            'site_email' => Setting::getValue('site_email', 'info@digigo.com.bd'),
             'site_phone' => Setting::getValue('site_phone', '+880 1748-123456'),
             'site_powered_by' => Setting::getValue('site_powered_by', 'Freelancer Digital Experts Team operate in Bangladesh'),
-            'site_copyright' => Setting::getValue('site_copyright', '© 2026 Amazon Primevideo.com All rights reserved.'),
+            'site_copyright' => Setting::getValue('site_copyright', '© 2026 nflix. All rights reserved.'),
             'site_title' => Setting::getValue('site_title', 'Coupon Card Platform — Scratch Card Verification'),
             'seo_description' => Setting::getValue('seo_description', ''),
             'seo_keywords' => Setting::getValue('seo_keywords', ''),
@@ -76,21 +76,21 @@ class SettingController extends Controller
         }
 
         if ($request->hasFile('site_logo')) {
-            $logoName = 'logo-' . time() . '.' . $request->file('site_logo')->getClientOriginalExtension();
+            $logoName = 'logo-'.time().'.'.$request->file('site_logo')->getClientOriginalExtension();
             $request->file('site_logo')->move($uploadDir, $logoName);
-            Setting::setValue('site_logo', 'uploads/settings/' . $logoName);
+            Setting::setValue('site_logo', 'uploads/settings/'.$logoName);
         }
 
         if ($request->hasFile('site_favicon')) {
-            $favName = 'favicon-' . time() . '.' . $request->file('site_favicon')->getClientOriginalExtension();
+            $favName = 'favicon-'.time().'.'.$request->file('site_favicon')->getClientOriginalExtension();
             $request->file('site_favicon')->move($uploadDir, $favName);
-            Setting::setValue('site_favicon', 'uploads/settings/' . $favName);
+            Setting::setValue('site_favicon', 'uploads/settings/'.$favName);
         }
 
         if ($request->hasFile('invoice_logo')) {
-            $invLogoName = 'invoice-logo-' . time() . '.' . $request->file('invoice_logo')->getClientOriginalExtension();
+            $invLogoName = 'invoice-logo-'.time().'.'.$request->file('invoice_logo')->getClientOriginalExtension();
             $request->file('invoice_logo')->move($uploadDir, $invLogoName);
-            Setting::setValue('invoice_logo', 'uploads/settings/' . $invLogoName);
+            Setting::setValue('invoice_logo', 'uploads/settings/'.$invLogoName);
         }
 
         return back()->with('status', 'General settings updated successfully.');
@@ -159,7 +159,7 @@ class SettingController extends Controller
             return back()->with('status', "Test email sent successfully to {$validated['test_email']}.");
         } catch (\Throwable $e) {
             return back()->withErrors([
-                'test_email' => 'Failed to send test email: ' . $e->getMessage(),
+                'test_email' => 'Failed to send test email: '.$e->getMessage(),
             ]);
         }
     }

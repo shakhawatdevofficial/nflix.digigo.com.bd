@@ -244,7 +244,7 @@ class AccountDeliveryTest extends TestCase
     public function test_email_shows_escaped_credentials_and_expiry_in_bangladesh_time(): void
     {
         $account = Account::factory()->create([
-            'userid' => 'netflix@example.com',
+            'userid' => 'account@example.com',
             'password' => 'p<b>&1',
             'expires_at' => '2027-01-31 12:30:00',
         ]);
@@ -252,11 +252,13 @@ class AccountDeliveryTest extends TestCase
 
         $mail = new AccountDeliveredMail($order);
 
-        $mail->assertHasSubject('Your Netflix Account — ORD-'.str_pad($order->id, 4, '0', STR_PAD_LEFT));
-        $mail->assertSeeInHtml('netflix@example.com');
+        $mail->assertHasSubject('Your Digigo Subscription — ORD-'.str_pad($order->id, 4, '0', STR_PAD_LEFT));
+        $mail->assertSeeInHtml('account@example.com');
         $mail->assertSeeInHtml('p<b>&1');
         $mail->assertSeeInHtml('31 Jan 2027, 06:30 PM');
-        $mail->assertSeeInHtml('Netflix gift card');
+        $mail->assertFrom(config('mail.from.address'), 'Digigo');
+        $mail->assertSeeInHtml('Thank you for purchasing a subscription from');
+        $mail->assertSeeInHtml('alt="Netflix"', false);
     }
 
     public function test_order_details_show_the_delivered_account(): void

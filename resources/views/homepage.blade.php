@@ -667,17 +667,11 @@
         <section class="hero-section">
             <div class="card-container">
                 <div class="verification-card">
-                <div style="margin: 0 auto 18px; display: flex; justify-content: center; align-items: center;">
-                    @if ($siteLogo !== '')
+                @if ($siteLogo !== '')
+                    <div style="margin: 0 auto 18px; display: flex; justify-content: center; align-items: center;">
                         <img src="{{ asset($siteLogo) }}" alt="{{ $siteTitle }}" style="max-height: 36px; width: auto; display: block;">
-                    @else
-                        <svg width="110" height="30" viewBox="0 0 110 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Prime Video">
-                            <text x="4" y="19" fill="#f0f2f5" font-family="Inter, sans-serif" font-size="16" font-weight="800" letter-spacing="-0.02em">prime video</text>
-                            <path d="M18 24.5C36 30 62 30 84 23.5" stroke="#00a8e1" stroke-width="2.4" stroke-linecap="round"/>
-                            <path d="M80 21.5L85.5 23.2L82.5 27.5" stroke="#00a8e1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    @endif
-                </div>
+                    </div>
+                @endif
 
                 <p class="eyebrow">REDEEM YOUR GIFT</p>
                 <h1 class="card-heading">Scratch Card Verification</h1>
@@ -715,10 +709,10 @@
         </section>
 
         @php
-            $siteEmail = \App\Models\Setting::getValue('site_email', 'bd@primevideo.cards');
+            $siteEmail = \App\Models\Setting::getValue('site_email', 'info@digigo.com.bd');
             $sitePhone = \App\Models\Setting::getValue('site_phone', '+880 1748-123456');
             $sitePoweredBy = \App\Models\Setting::getValue('site_powered_by', 'Freelancer Digital Experts Team operate in Bangladesh');
-            $siteCopyright = \App\Models\Setting::getValue('site_copyright', '© 2026 Amazon Primevideo.com All rights reserved.');
+            $siteCopyright = \App\Models\Setting::getValue('site_copyright', '© 2026 nflix. All rights reserved.');
         @endphp
 
         <footer class="form-footer-info">

@@ -13,8 +13,8 @@
                     <!-- Header -->
                     <tr>
                         <td style="padding: 24px 28px; border-bottom: 1px solid #2d2f33; text-align: center;">
-                            <div style="display: inline-block; background-color: #00b24b; color: #ffffff; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 14px; border-radius: 999px; margin-bottom: 14px;">
-                                Prime video gift card
+                            <div style="display: inline-block; background-color: #00b24b; color: #ffffff; font-size: 12px; font-weight: 800; letter-spacing: 0.02em; padding: 6px 14px; border-radius: 999px; margin-bottom: 14px;">
+                                nflix
                             </div>
                             <h1 style="margin: 0; font-size: 20px; font-weight: 800; color: #f0f2f5;">
                                 Order {{ ucfirst($order->status ?? 'processing') }}
@@ -61,7 +61,7 @@
                     <!-- Footer -->
                     <tr>
                         <td style="padding: 18px 28px; border-top: 1px solid #2d2f33; text-align: center; font-size: 12px; color: #53575f;">
-                            &copy; {{ date('Y') }} Prime video gift card. All rights reserved.
+                            &copy; {{ date('Y') }} nflix. All rights reserved.
                         </td>
                     </tr>
                 </table>

@@ -135,7 +135,7 @@
 
                 <div class="form-group">
                     <label for="mail_from_address" class="form-label">From Address (MAIL_FROM_ADDRESS)</label>
-                    <input type="email" id="mail_from_address" name="mail_from_address" class="form-input" value="{{ old('mail_from_address', $settings['mail_from_address']) }}" placeholder="noreply@primevideo.cards" required>
+                    <input type="email" id="mail_from_address" name="mail_from_address" class="form-input" value="{{ old('mail_from_address', $settings['mail_from_address']) }}" placeholder="noreply@example.com" required>
                 </div>
 
                 <div class="form-group">

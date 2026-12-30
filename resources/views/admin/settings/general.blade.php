@@ -214,7 +214,7 @@
 
             <div style="margin-bottom: 14px;">
                 <label for="seo_keywords" style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">SEO Meta Keywords</label>
-                <input type="text" id="seo_keywords" name="seo_keywords" value="{{ old('seo_keywords', $settings['seo_keywords']) }}" placeholder="prime video, coupon, gift card" style="width: 100%; height: 42px; padding: 0 14px; border-radius: 10px; background: var(--color-surface); border: 1px solid var(--color-hairline); color: var(--color-ink); font-size: 14px; outline: none;">
+                <input type="text" id="seo_keywords" name="seo_keywords" value="{{ old('seo_keywords', $settings['seo_keywords']) }}" placeholder="nflix, coupon, gift card" style="width: 100%; height: 42px; padding: 0 14px; border-radius: 10px; background: var(--color-surface); border: 1px solid var(--color-hairline); color: var(--color-ink); font-size: 14px; outline: none;">
             </div>
 
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 14px;">
@@ -243,7 +243,7 @@
 
             <div style="margin-bottom: 14px;">
                 <label for="site_url" style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">Website URL (Shown on Invoice)</label>
-                <input type="url" id="site_url" name="site_url" value="{{ old('site_url', $settings['site_url']) }}" placeholder="https://primevideo.cards" style="width: 100%; height: 42px; padding: 0 14px; border-radius: 10px; background: var(--color-surface); border: 1px solid var(--color-hairline); color: var(--color-ink); font-size: 14px; outline: none;">
+                <input type="url" id="site_url" name="site_url" value="{{ old('site_url', $settings['site_url']) }}" placeholder="https://example.com" style="width: 100%; height: 42px; padding: 0 14px; border-radius: 10px; background: var(--color-surface); border: 1px solid var(--color-hairline); color: var(--color-ink); font-size: 14px; outline: none;">
             </div>
 
             <button type="submit" class="btn-save">Save General Settings</button>
